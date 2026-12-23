@@ -1,0 +1,74 @@
+# Every setting of a bench, with its default. A config of your own only needs the lines it changes.
+# Lengths are metres in the robot's base frame: x forward, y to the robot's left, z up. Angles are degrees.
+
+[bench]
+layout = "default"        # a packaged layout ("default" = a measured bench, "flat" = table at z 0, no platform or walls),
+                          # a path to a layout JSON of your own, or an inline table (see docs/configuration.md)
+tubes = "layout"          # "layout" = the tubes the layout lists; "none" = no tube anywhere
+rack = true               # false takes the rack off the bench
+rotor = true              # false takes the rotor off the bench
+rack_tubes = "layout"     # or the pockets that hold a tube: ["near_right", "far_right", "near_left", "far_left"]
+rotor_tubes = "layout"    # or the rotor slots (1..8) that hold a tube at the start: [1, 5]
+loose_tubes = []          # extra tubes standing on the table: [[x, y], ...]
+objects = []              # extra objects: [{kind = "cube", pos = [0.25, 0.0], yaw = 20}]; kinds: cube (30 mm), ball (35 mm), cylinder
+walls = true              # the layout's enclosure walls
+rotor_numbers = true      # white slot numbers 1..8 on the rotor
+
+[arm]
+preset = "reference"      # "reference" (joint zeros and limits measured on one real follower), "nominal" (the model's own),
+                          # or a path to an arm JSON (make one from a LeRobot calibration: so101-labbench arm my_follower.json)
+start = "parked"          # "parked" (folded on the bench), "ready" (hand raised over the bench),
+                          # or a table: {shoulder_pan = 0, shoulder_lift = -60, elbow_flex = 40, wrist_flex = 60, wrist_roll = 90, gripper = 30}
+max_step_deg = 0.0        # cap on how far a joint target may move per control tick (LeRobot's max_relative_target); 0 = no cap
+
+[control]
+hz = 30.0                 # control ticks a second: one step() advances the sim by 1 / hz
+
+[physics]
+mode = "stock"            # "stock"  = the model as shipped: stiff servos, full-torque grip
+                          # "fitted" = servos and grip as measured on a real follower (slower, sags under gravity, weaker grip)
+                          # "random" = a new draw per seed around "fitted": servos, grip, friction, masses, delay, prop positions
+seed = 0                  # the episode's seed: physics draw, depth noise, visual variation
+ranges = ""               # a physics-ranges JSON of your own; "" = the packaged one (assets/physics_ranges.json)
+override = {}             # values put over the draw, e.g. {friction = {jaw_on_cap = 1.0}, grip_torque_nm = 0.5}
+
+# Fixed cameras: pos + either xyaxes (MuJoCo's camera x and y axes) or lookat = [x, y, z]. Add as many as you like.
+[cameras.scene]           # above and behind the robot, looking forward and down (a "head" camera)
+pos = [-0.1921, 0.0444, 0.5756]
+xyaxes = [0.0418, -0.9991, -0.0012, 0.7109, 0.0289, 0.7027]
+fovy = 55.0               # vertical field of view
+width = 1280
+height = 720
+
+[cameras.front]           # in front of the robot, looking back at it
+pos = [0.5738, 0.1468, 0.5507]
+xyaxes = [-0.1772, 0.983, -0.0476, -0.6906, -0.0898, 0.7176]
+fovy = 55.0
+width = 1280
+height = 720
+
+[cameras.wrist]           # mounted on the gripper: only the lens and the picture size can be set
+fovy = 61.0
+width = 640
+height = 360
+
+[observation]
+cameras = ["scene", "wrist"]   # the pictures a policy gets
+depth_noise_m = 0.0015         # Gaussian noise on depth() pictures
+
+[visual]
+randomize = false         # per seed: move the fixed cameras a little, change the light and the brightness of the surfaces
+camera_pos_m = 0.01       # up to this far
+camera_rot_deg = 1.5      # up to this much
+light = 0.3               # light strength x (1 +- this)
+brightness = 0.08         # table, walls and backdrop brightness x (1 +- this)
+
+[task]
+name = "none"             # reach, pick_tube, pick_object, load_rotor, tube_to_rack, tube_to_table  (so101-labbench tasks)
+max_seconds = 60.0        # an episode is cut off here
+hold_seconds = 0.5        # the success condition must stay true this long
+params = {}               # the task's own settings, e.g. {count = 2, balanced = true} or {slots = [1, 5]}
+
+[video]
+path = ""                 # an MP4 of the episode (the observation cameras side by side); "" = none
+fps = 15.0

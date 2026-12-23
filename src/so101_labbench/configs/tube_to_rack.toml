@@ -1,0 +1,8 @@
+# One tube stands on the table, two in the far row of the rack: put the loose one into a free pocket.
+[bench]
+rack_tubes = ["far_right", "far_left"]
+loose_tubes = [[0.32, -0.01]]
+
+[task]
+name = "tube_to_rack"
+max_seconds = 60.0

@@ -1,0 +1,5 @@
+# Two tubes from the rack into rotor slots that balance it (opposing slots: 1-5, 2-6, 3-7, 4-8).
+[task]
+name = "load_rotor"
+max_seconds = 90.0
+params = {count = 2, balanced = true}     # or: {slots = [1, 5]} for exactly those slots

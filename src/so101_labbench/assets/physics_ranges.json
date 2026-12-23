@@ -1,0 +1,69 @@
+{
+ "_about": "Physics of the bench, as ranges. Read by so101_labbench.physics. 'stock' uses nothing here; 'fitted' changes only what was MEASURED on a real SO-101 follower (servos, grip), at its centre value; 'random' draws everything below once per seed. Each 'source' says where a number comes from; 'not measured' means the range is a guess made wide on purpose.",
+ "servo_arm": {
+  "kp": 15.4,
+  "kv": 1.09,
+  "spread": 0.2,
+  "source": "fitted to a real SO-101 follower: the commands a 60 Hz teleoperation log SENT were replayed into this model, open loop, and kp / kv fitted to the joint angles the real arm read back (0.56 deg rms on the fitted half of the log, 0.73 on the other; checked on a second, 30 Hz recording). The real servo behaves like 'speed = error / T' with T 0.13-0.26 s. The stock model has kp 998, kv 2.73. 'spread' 0.2 = each joint's kp and kv drawn within +-20 %."
+ },
+ "servo_gripper": {
+  "kp": 7.5,
+  "kv": 1.6,
+  "torque_nm": [
+   0.4,
+   1.5
+  ],
+  "torque_centre": 0.6,
+  "spread": 0.2,
+  "source": "from the same log, less directly: the real gripper lags like T = 0.29 s, and its load reading while holding a cap was 14-20 % of full scale. IF that reading is the share of the 2.94 N.m stall torque, the jaw's stiffness is about 7.5 N.m/rad and it holds with about 0.4-0.6 N.m. LeRobot caps the gripper at 50 % torque (1.47 N.m). The stock model squeezes with 2.94 N.m whatever the command. Not measured in newtons."
+ },
+ "friction": {
+  "jaw_on_cap": [
+   0.6,
+   1.8
+  ],
+  "tube_on_surfaces": [
+   0.2,
+   1.8
+  ],
+  "tube_on_rotor": [
+   0.125,
+   0.375
+  ],
+  "rack_on_table": [
+   0.2,
+   1.5
+  ],
+  "source": "NOT MEASURED. Stock values: 1.2 for everything a tube touches except the rotor (0.25), 1.0 for the rack on the table. Ranges are +-50 % of stock, with the lower end of the two table contacts taken down to 0.2 because plastic on a table at 1.0-1.2 is unlikely. Drawn evenly on a log scale."
+ },
+ "mass_scale": {
+  "tube": [
+   0.7,
+   1.3
+  ],
+  "rack": [
+   0.7,
+   1.3
+  ],
+  "source": "NOT MEASURED. Stock: tube 20 g, rack 200 g."
+ },
+ "delay_s": [
+  0.0,
+  0.05
+ ],
+ "delay_source": "the joint log shows no dead time between command and motion at 60 Hz; 0-50 ms covers a policy's own computing and camera delay, which is not measured.",
+ "position_m": 0.01,
+ "yaw_deg": 3.0,
+ "position_source": "how far the rack, the rotor, a loose tube and a free object are moved from the layout in a random episode (+-1 cm, +-3 deg): the depth measurement of the reference bench is good to about that.",
+ "objects": {
+  "friction": [
+   0.6,
+   1.8
+  ],
+  "mass_scale": [
+   0.7,
+   1.3
+  ],
+  "source": "NOT MEASURED. Free objects (cube, ball, cylinder): stock friction 1.2, masses assumed (cube 15 g, ball 12 g). A cube is also turned to a random yaw."
+ }
+}

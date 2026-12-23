@@ -1,0 +1,12 @@
+# The rotor task with everything varied per seed: physics drawn from the ranges, cameras and light moved a little.
+# Train and test on this when the policy is meant to leave the simulator.
+[physics]
+mode = "random"
+
+[visual]
+randomize = true
+
+[task]
+name = "load_rotor"
+max_seconds = 90.0
+params = {count = 2, balanced = true}

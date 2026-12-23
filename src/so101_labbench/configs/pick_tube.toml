@@ -1,0 +1,5 @@
+# Take a tube out of the rack by its cap and hold it up. The first task to get working.
+[task]
+name = "pick_tube"
+max_seconds = 30.0
+params = {tube = "any", lift_mm = 60.0}

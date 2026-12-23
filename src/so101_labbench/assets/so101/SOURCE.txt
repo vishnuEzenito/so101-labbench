@@ -1,0 +1,7 @@
+Vendored from MuJoCo Menagerie, robotstudio_so101, Apache-2.0 (see LICENSE in this folder):
+https://github.com/google-deepmind/mujoco_menagerie/tree/98a70c569c4c1b6da467a20012f766ee1f8dc521/robotstudio_so101
+so101.png dropped.
+
+Local change to so101.xml: the wrist_roll joint range and ctrlrange are widened to +/-2pi (was -2.7438..2.8412).
+The real arm's wrist-roll zero is half a turn from this model's zero (offset_deg -180 in assets/arms/*.json), and
+with the original range that offset would clip.

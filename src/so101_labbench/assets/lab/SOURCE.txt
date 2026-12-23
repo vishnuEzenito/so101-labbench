@@ -1,0 +1,18 @@
+vial_opaque.obj, vial_rack_simple.obj
+  Converted (USD -> OBJ) from NVIDIA's "Sim-to-Real SO-101 Workshop", Apache-2.0,
+  Copyright 2026 NVIDIA CORPORATION & AFFILIATES:
+  https://github.com/isaac-sim/Sim-to-Real-SO-101-Workshop  source/sim_to_real_so101/assets/usd/
+    Vial_opaque.usda      -> vial_opaque.obj       50 ml centrifuge tube, 34 x 117 mm
+    Vial_rack_simple.usda -> vial_rack_simple.obj  4-pocket rack, 120 x 120 x 79 mm
+  Changes: file format only. Collision shapes are not these meshes: they are primitives written in
+  so101_labbench/layout.py and rotor.py (a convex hull of the tube is a cone; of the rack, a block).
+  The printable rack the course links to: https://www.printables.com/model/1675961-vial-rack-50ml-centrifuge
+
+centrifuge_rotor_8x50ml.stl
+  A mock 8 x 50 ml fixed-angle centrifuge rotor made for printing (240 mm base, 80 mm tall, bores of 17.4 mm
+  radius tilted 20.6 deg towards the spin axis). Millimetres, base at z = 0, centred on the spin axis.
+  Designed by this project's authors; released with the project under the Apache License 2.0.
+
+rotor_numbers.obj
+  The slot numbers 1-8 as thin raised digits (9 mm tall), generated for this sim so the numbers can be read in
+  a camera picture; the print's own engraved numerals are 6 mm tall.

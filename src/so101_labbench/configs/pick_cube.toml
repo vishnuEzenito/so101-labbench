@@ -1,0 +1,18 @@
+# A bare table with one 30 mm cube, seen by the wrist camera: for grasping and alignment work on small objects.
+# Swap the object for {kind = "ball", pos = [0.25, 0.0]} (35 mm ball in a small seat), or list several.
+[bench]
+layout = "flat"
+rack = false
+rotor = false
+objects = [{kind = "cube", pos = [0.25, 0.0], yaw = 20.0}]
+
+[arm]
+start = "ready"
+
+[observation]
+cameras = ["wrist", "front"]     # from behind, the raised arm hides the object: use the front camera
+
+[task]
+name = "pick_object"
+max_seconds = 30.0
+params = {object = "any", lift_mm = 40.0}

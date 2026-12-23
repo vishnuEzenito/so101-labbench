@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "so101-labbench"
+version = "0.1.0"
+description = "A configurable MuJoCo bench for the SO-101 arm (tube rack, 8-slot rotor, tubes, small objects) for building and testing manipulation policies"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "src/so101_labbench/assets/so101/LICENSE"]
+authors = [{name = "so101-labbench contributors"}]
+keywords = ["robotics", "mujoco", "so-101", "so101", "lerobot", "simulation", "manipulation", "imitation-learning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mujoco>=3.1",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+video = ["opencv-python-headless>=4.8"]
+gym = ["gymnasium>=0.29"]
+dev = ["pytest>=7", "opencv-python-headless>=4.8", "gymnasium>=0.29"]
+all = ["opencv-python-headless>=4.8", "gymnasium>=0.29"]
+
+[project.scripts]
+so101-labbench = "so101_labbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+so101_labbench = ["assets/**/*", "configs/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,48 @@
+{
+  "_about": "An SO-101 whose joint zeros are exactly the model's (no measured corrections); wrist_roll's LeRobot zero is still half a turn from the model's. Limits = the model's own joint ranges; wrist_roll as on a real arm.",
+  "joints": {
+    "shoulder_pan": {
+      "sign": 1,
+      "offset_deg": 0.0,
+      "limits_deg": [
+        -110.0,
+        110.0
+      ]
+    },
+    "shoulder_lift": {
+      "sign": 1,
+      "offset_deg": 0.0,
+      "limits_deg": [
+        -100.0,
+        100.0
+      ]
+    },
+    "elbow_flex": {
+      "sign": 1,
+      "offset_deg": 0.0,
+      "limits_deg": [
+        -96.8,
+        96.8
+      ]
+    },
+    "wrist_flex": {
+      "sign": 1,
+      "offset_deg": 0.0,
+      "limits_deg": [
+        -95.0,
+        95.0
+      ]
+    },
+    "wrist_roll": {
+      "sign": 1,
+      "offset_deg": -180.0,
+      "limits_deg": [
+        -160.0,
+        160.0
+      ]
+    }
+  },
+  "gripper": {
+    "travel_deg": 110.0
+  }
+}

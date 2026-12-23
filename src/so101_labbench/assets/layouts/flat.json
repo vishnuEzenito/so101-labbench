@@ -1,0 +1,29 @@
+{
+  "_about": "A generic bench: the robot's base directly on the table (table at z = 0), no platform, no walls; rack on the right, rotor on the left, squared up.",
+  "rack": {
+    "corner": [
+      0.18,
+      -0.2
+    ],
+    "yaw_deg": 0.0,
+    "tubes": [
+      "near_right",
+      "far_right",
+      "near_left",
+      "far_left"
+    ]
+  },
+  "rotor": {
+    "center": [
+      0.27,
+      0.185
+    ],
+    "yaw_deg": -67.5,
+    "tubes": []
+  },
+  "loose_tubes": [],
+  "objects": [],
+  "bench": {
+    "table_z": 0.0
+  }
+}

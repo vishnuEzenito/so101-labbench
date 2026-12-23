@@ -1,0 +1,66 @@
+{
+  "_about": "The reference bench, measured with a depth camera in December 2026 (good to about 1 cm and 3 deg): a white 4-pocket rack on the robot's right, the blue 8-slot rotor on its left, the robot on a half-inch platform (so the table is 15 mm below z = 0), two walls of a white enclosure. Slot 1 of the rotor is the one next to the arm.",
+  "rack": {
+    "corner": [
+      0.183,
+      -0.1994
+    ],
+    "yaw_deg": 3.5,
+    "tubes": [
+      "near_right",
+      "far_right",
+      "near_left",
+      "far_left"
+    ]
+  },
+  "rotor": {
+    "center": [
+      0.2727,
+      0.1842
+    ],
+    "yaw_deg": -73.56,
+    "tubes": []
+  },
+  "loose_tubes": [],
+  "objects": [],
+  "bench": {
+    "table_z": -0.0151,
+    "platform": {
+      "x": [
+        -0.08,
+        0.08
+      ],
+      "y": [
+        -0.08,
+        0.135
+      ],
+      "top_z": -0.0024
+    },
+    "walls": [
+      {
+        "p": [
+          0.581,
+          0.1932
+        ],
+        "n": [
+          -0.999,
+          -0.034
+        ],
+        "half_len": 0.63,
+        "height": 0.6
+      },
+      {
+        "p": [
+          0.4075,
+          -0.4018
+        ],
+        "n": [
+          -0.038,
+          0.999
+        ],
+        "half_len": 0.229,
+        "height": 0.6
+      }
+    ]
+  }
+}

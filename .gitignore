@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+MUJOCO_LOG.TXT
+.DS_Store
+# things you make while using it
+/renders/
+/demos/
+/results/
+/outputs/
+*.mp4
+!docs/**/*.mp4

@@ -1,0 +1,48 @@
+{
+  "_about": "The SO-101 follower this sim was measured against. limits_deg = half of each joint's calibrated servo range (LeRobot degrees are 0 at the middle of that range). offset_deg: shoulder_lift and elbow_flex zeros measured with a marker sweep against a depth camera (+-0.8 and +-1.0 deg); wrist_roll's zero is half a turn from the model's. gripper travel_deg = the jaw's calibrated travel behind the 0..100 % reading.",
+  "joints": {
+    "shoulder_pan": {
+      "sign": 1,
+      "offset_deg": 0.0,
+      "limits_deg": [
+        -120.21978021978022,
+        120.21978021978022
+      ]
+    },
+    "shoulder_lift": {
+      "sign": 1,
+      "offset_deg": -2.81,
+      "limits_deg": [
+        -104.74725274725274,
+        104.74725274725274
+      ]
+    },
+    "elbow_flex": {
+      "sign": 1,
+      "offset_deg": -7.13,
+      "limits_deg": [
+        -97.71428571428571,
+        97.71428571428571
+      ]
+    },
+    "wrist_flex": {
+      "sign": 1,
+      "offset_deg": 0.0,
+      "limits_deg": [
+        -103.91208791208791,
+        103.91208791208791
+      ]
+    },
+    "wrist_roll": {
+      "sign": 1,
+      "offset_deg": -180.0,
+      "limits_deg": [
+        -160.0,
+        160.0
+      ]
+    }
+  },
+  "gripper": {
+    "travel_deg": 132.01171875
+  }
+}
